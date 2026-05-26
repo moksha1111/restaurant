@@ -2,7 +2,7 @@
 
 > A premium restaurant landing page (the fictional Tavolo, an eight-course tasting menu). Assembled from four component prompts (animated Hero · Feature108 tabs · circular testimonials · Footer7) and unified into a single warm-palette design system. Sticky scroll-canvas section between Hero and Features replays a Hailuo-generated burger video frame-by-frame as you scroll, using the same `ImageBitmap` engine as `aero`/`pulse`/`vex`/`vr` — no `video.currentTime` scrubbing. Cream is the default; a sun/moon toggle in the nav switches every section to dark with the preference persisted to `localStorage`.
 
-**[Live demo →](#)**
+**[Live demo →](https://tavolo-ten.vercel.app/)**
 
 <video src="docs/preview.mp4" controls autoplay loop muted playsinline width="100%"></video>
 

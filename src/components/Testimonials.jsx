@@ -8,6 +8,7 @@ import {
 import { FaArrowLeft, FaArrowRight } from 'react-icons/fa';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Badge } from './ui/primitives';
+import brand from '../config/brand';
 
 // Adapted from the circular-testimonials prompt.
 //
@@ -16,40 +17,10 @@ import { Badge } from './ui/primitives';
 //    names so the layout matches)
 //  - framer-motion + react-icons kept (the 3D arc + word-blur quote
 //    animation is the centerpiece of this component)
-//  - Restaurant-themed testimonials (critic / regular / first-time guest)
-//  - Wrapped in a themed section with eyebrow Badge + section heading so it
-//    matches the rest of the page's vocabulary
+//  - Testimonials array, eyebrow, heading, autoplay flag — all from
+//    src/config/brand.js so a rebrand edits one place.
 
-const TESTIMONIALS = [
-  {
-    quote:
-      'I was floored. The mushroom-and-bone-marrow tartlet alone is worth the drive. They source like a Michelin star and serve like a neighbour.',
-    name: 'Tamar Mendelson',
-    designation: 'Restaurant critic, Salt Magazine',
-    src: 'https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?q=80&w=1200&auto=format&fit=crop',
-  },
-  {
-    quote:
-      'This is the kind of room you take your parents to and watch them remember they used to enjoy long dinners. The space and the service do a quiet kind of work.',
-    name: 'Joe Charlescraft',
-    designation: 'Frequent diner',
-    src: 'https://images.unsplash.com/photo-1628749528992-f5702133b686?q=80&w=1200&auto=format&fit=crop',
-  },
-  {
-    quote:
-      'Tavolo treats wine the way a good bookshop treats books — with personality. The pét-nat alongside the smoked beetroot is a pairing I will think about for years.',
-    name: 'Martina Edelweist',
-    designation: 'Sommelier, Vinea Bar',
-    src: 'https://images.unsplash.com/photo-1524267213992-b76e8577d046?q=80&w=1200&auto=format&fit=crop',
-  },
-  {
-    quote:
-      'I came in expecting fine dining theatre. I left with the recipe for the bread course on the back of my receipt. Everyone working here clearly loves it.',
-    name: 'Omar Reza',
-    designation: 'First-time guest',
-    src: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=1200&auto=format&fit=crop',
-  },
-];
+const TESTIMONIALS = brand.testimonials.items;
 
 function calculateGap(width) {
   const minWidth = 1024;
@@ -62,7 +33,7 @@ function calculateGap(width) {
   return minGap + (maxGap - minGap) * ((width - minWidth) / (maxWidth - minWidth));
 }
 
-export default function Testimonials({ autoplay = true }) {
+export default function Testimonials({ autoplay = brand.testimonials.autoplay }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [containerWidth, setContainerWidth] = useState(1200);
 
@@ -172,9 +143,12 @@ export default function Testimonials({ autoplay = true }) {
     >
       <div className="container mx-auto px-6 md:px-8 max-w-6xl">
         <div className="flex flex-col items-center gap-5 text-center max-w-[540px] mx-auto mb-16">
-          <Badge>What they say</Badge>
+          <Badge>{brand.testimonials.eyebrow}</Badge>
           <h2 className="font-display font-normal tracking-tightest text-3xl sm:text-4xl md:text-5xl lg:text-[3.5rem] leading-[1.05] text-balance text-ink dark:text-cream">
-            Voices from the <span className="italic text-terracotta">room.</span>
+            {brand.testimonials.heading}{' '}
+            <span className="italic text-terracotta">
+              {brand.testimonials.italicHeading}
+            </span>
           </h2>
         </div>
 

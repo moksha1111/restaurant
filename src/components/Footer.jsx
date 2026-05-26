@@ -1,58 +1,23 @@
 import { FaInstagram, FaFacebook, FaTwitter } from 'react-icons/fa';
 import { Button } from './ui/primitives';
+import brand from '../config/brand';
 
-// Adapted from the Footer7 prompt.
+// Footer adapted from the Footer7 prompt.
 //
-//  - Placeholder logo replaced with inline monogram + "Tavolo" wordmark
-//  - Three menu sections re-themed: Visit / Menus / Stories
-//  - Social: Instagram, Facebook, Twitter (no LinkedIn — restaurants don't
-//    typically maintain one)
-//  - Newsletter inline (was missing in original) — routes through shared
-//    Button so it matches the rest of the page
+//  - All text + link data driven by src/config/brand.js
+//  - Social URLs come from brand.footer.social; if a URL is "#" (the default
+//    placeholder) the icon still renders so the layout doesn't shift — set
+//    real URLs in the config when known.
 
-const SECTIONS = [
-  {
-    title: 'Visit',
-    links: [
-      { name: 'Reservations', href: '#reserve' },
-      { name: 'Find us', href: '#' },
-      { name: 'Private events', href: '#' },
-      { name: 'Gift dining', href: '#' },
-    ],
-  },
-  {
-    title: 'Menus',
-    links: [
-      { name: 'This month', href: '#features' },
-      { name: 'Wine list', href: '#features' },
-      { name: 'Dietary notes', href: '#' },
-      { name: 'Cooking classes', href: '#' },
-    ],
-  },
-  {
-    title: 'Stories',
-    links: [
-      { name: 'The kitchen', href: '#' },
-      { name: 'Our farmers', href: '#' },
-      { name: 'Press & reviews', href: '#' },
-      { name: 'Careers', href: '#' },
-    ],
-  },
-];
-
-const SOCIAL = [
-  { icon: <FaInstagram className="size-[18px]" />, href: '#', label: 'Instagram' },
-  { icon: <FaFacebook className="size-[18px]" />, href: '#', label: 'Facebook' },
-  { icon: <FaTwitter className="size-[18px]" />, href: '#', label: 'Twitter' },
-];
-
-const LEGAL = [
-  { name: 'Privacy', href: '#' },
-  { name: 'Allergens', href: '#' },
-  { name: 'House policy', href: '#' },
+const SOCIAL_ICONS = [
+  { key: 'instagram', Icon: FaInstagram, label: 'Instagram' },
+  { key: 'facebook', Icon: FaFacebook, label: 'Facebook' },
+  { key: 'twitter', Icon: FaTwitter, label: 'Twitter' },
 ];
 
 export default function Footer() {
+  const { footer } = brand;
+
   return (
     <footer
       id="footer"
@@ -65,25 +30,24 @@ export default function Footer() {
             <a href="#hero" className="flex items-center gap-2.5">
               <span className="relative inline-flex h-9 w-9 items-center justify-center rounded-full bg-ink text-cream dark:bg-cream dark:text-ink">
                 <span className="font-display text-[16px] font-semibold leading-none -mt-0.5">
-                  T
+                  {brand.monogram}
                 </span>
               </span>
               <span className="font-display text-2xl font-semibold tracking-tight text-ink dark:text-cream">
-                Tavolo
+                {brand.name}
               </span>
             </a>
 
             <p className="text-sm leading-relaxed text-smoke dark:text-cream/65 max-w-sm">
-              An eight-course seasonal tasting menu in the heart of the old town.
-              Open Wednesday through Sunday. One seating, twenty-eight seats.
+              {footer.description}
             </p>
 
             <ul className="flex items-center gap-3 text-smoke dark:text-cream/65">
-              {SOCIAL.map((s) => (
-                <li key={s.label}>
+              {SOCIAL_ICONS.map(({ key, Icon, label }) => (
+                <li key={key}>
                   <a
-                    href={s.href}
-                    aria-label={s.label}
+                    href={footer.social[key] || '#'}
+                    aria-label={label}
                     className="
                       inline-flex h-9 w-9 items-center justify-center rounded-full
                       border border-warmline dark:border-char
@@ -91,14 +55,12 @@ export default function Footer() {
                       transition-colors
                     "
                   >
-                    {s.icon}
+                    <Icon className="size-[18px]" />
                   </a>
                 </li>
               ))}
             </ul>
 
-            {/* Mini reservation prompt — anchored by an id so the "Reserve"
-                CTA in nav + hero land here */}
             <form
               id="reserve"
               className="mt-3 flex max-w-sm gap-2 scroll-mt-24"
@@ -106,7 +68,7 @@ export default function Footer() {
             >
               <input
                 type="email"
-                placeholder="Join the wait-list"
+                placeholder={footer.waitlistPlaceholder}
                 aria-label="Email"
                 className="
                   flex-1 h-11 rounded-full px-4 text-sm
@@ -118,14 +80,13 @@ export default function Footer() {
                 "
               />
               <Button type="submit" size="default" className="px-5">
-                Join
+                {footer.waitlistCta}
               </Button>
             </form>
           </div>
 
-          {/* 3-column link grid */}
           <div className="grid w-full max-w-2xl grid-cols-2 gap-8 md:grid-cols-3 lg:gap-16">
-            {SECTIONS.map((section) => (
+            {footer.sections.map((section) => (
               <div key={section.title}>
                 <h3 className="mb-4 text-[12px] font-semibold uppercase tracking-[0.2em] text-ink dark:text-cream">
                   {section.title}
@@ -147,11 +108,10 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom band */}
         <div className="mt-16 flex flex-col justify-between gap-4 border-t border-warmline dark:border-char pt-8 text-[12px] text-smoke dark:text-cream/55 md:flex-row md:items-center">
-          <p>© 2026 Tavolo. Wood-fired since 2019.</p>
+          <p>{footer.copyright}</p>
           <ul className="flex flex-wrap gap-6">
-            {LEGAL.map((l) => (
+            {footer.legalLinks.map((l) => (
               <li key={l.name}>
                 <a
                   href={l.href}

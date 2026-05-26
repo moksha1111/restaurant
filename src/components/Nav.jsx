@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react';
 import { Sun, Moon } from 'lucide-react';
 import useTheme from '../hooks/useTheme';
 import { Button } from './ui/primitives';
+import brand from '../config/brand';
 
-// Same fixed-top glass-pill nav pattern used across aero/vex/vr — re-themed
-// for warm restaurant palette and routed through the shared Button primitive
-// for the "Reserve" CTA.
+// Fixed-top glass-pill nav. Brand name, monogram, links, CTA label all
+// driven by src/config/brand.js — same component renders for any client.
 export default function Nav() {
   const { isDark, toggle } = useTheme();
   const [scrolled, setScrolled] = useState(false);
@@ -17,12 +17,7 @@ export default function Nav() {
     return () => window.removeEventListener('scroll', on);
   }, []);
 
-  const links = [
-    { label: 'Menu', href: '#features' },
-    { label: 'Cellar', href: '#features' },
-    { label: 'Voices', href: '#testimonials' },
-    { label: 'Visit', href: '#footer' },
-  ];
+  const links = brand.nav.links;
 
   const shellLight = scrolled
     ? 'bg-cream/85 border-warmline shadow-glass'
@@ -41,10 +36,14 @@ export default function Nav() {
           shellDark
         }
       >
-        <a href="#hero" className="flex items-center gap-2" aria-label="Tavolo home">
-          <Monogram />
+        <a
+          href="#hero"
+          className="flex items-center gap-2"
+          aria-label={`${brand.name} home`}
+        >
+          <Monogram letter={brand.monogram} />
           <span className="font-display text-xl font-semibold tracking-tight text-ink dark:text-cream">
-            Tavolo
+            {brand.name}
           </span>
         </a>
 
@@ -64,7 +63,7 @@ export default function Nav() {
         <div className="flex items-center gap-2">
           <ThemeToggle isDark={isDark} onToggle={toggle} />
           <Button asChild size="sm" className="hidden sm:inline-flex">
-            <a href="#reserve">Reserve</a>
+            <a href="#reserve">{brand.nav.ctaLabel}</a>
           </Button>
         </div>
       </div>
@@ -72,13 +71,14 @@ export default function Nav() {
   );
 }
 
-function Monogram() {
-  // A serif-style "T" inside a soft circle — same visual weight as the rest
-  // of the marks on the page. Stays crisp at any size because it's SVG.
+function Monogram({ letter }) {
+  // A serif letter inside a soft circle — same visual weight as the rest of
+  // the marks on the page. The letter comes from `brand.monogram` so a
+  // rebrand only needs to change one config value.
   return (
     <span className="relative inline-flex h-8 w-8 items-center justify-center rounded-full bg-ink text-cream dark:bg-cream dark:text-ink">
       <span className="font-display text-[15px] font-semibold leading-none -mt-0.5">
-        T
+        {letter}
       </span>
     </span>
   );
