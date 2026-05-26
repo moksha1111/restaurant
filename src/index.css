@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background: #faf8f3;
+    color-scheme: light;
+  }
+  html.dark {
+    background: #1c1814;
+    color-scheme: dark;
+  }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: rgba(194, 94, 58, 0.25);
+    color: #1c1814;
+  }
+  .dark ::selection {
+    background: rgba(194, 94, 58, 0.45);
+    color: #faf8f3;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Subtle paper-grain backdrop — gives the cream background a tactile feel
+     without being noticeable individually. Used on Hero. */
+  .paper-grain::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+    opacity: 0.05;
+    mix-blend-mode: multiply;
+  }
+  .dark .paper-grain::before {
+    mix-blend-mode: overlay;
+    opacity: 0.04;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 0;
+  background: transparent;
+}
+
+/* ────────────────────────────────────────────────────────────────────────
+   Circular testimonial component — moved here from the prompt's
+   Next.js-only `<style jsx>` block. Same selectors, same behaviour, just
+   plain CSS so it works in Vite. */
+.testimonial-wrap {
+  width: 100%;
+  max-width: 56rem;
+  padding: 1rem 1rem 2rem;
+  margin: 0 auto;
+}
+.testimonial-grid {
+  display: grid;
+  gap: 3rem;
+}
+.testimonial-image-rail {
+  position: relative;
+  width: 100%;
+  height: 22rem;
+  perspective: 1000px;
+}
+.testimonial-image-rail img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 1.25rem;
+  box-shadow: 0 24px 60px -24px rgba(28, 24, 20, 0.25);
+}
+.testimonial-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.testimonial-side .name {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+.testimonial-side .designation {
+  margin-bottom: 1.5rem;
+}
+.testimonial-side .quote {
+  line-height: 1.65;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+}
+.testimonial-arrows {
+  display: flex;
+  gap: 1rem;
+  padding-top: 2rem;
+}
+.testimonial-arrows button {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: none;
+  transition: background-color 0.25s, transform 0.25s;
+}
+.testimonial-arrows button:hover {
+  transform: translateY(-1px);
+}
+@media (min-width: 768px) {
+  .testimonial-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+  .testimonial-arrows {
+    padding-top: 0;
+  }
+}
